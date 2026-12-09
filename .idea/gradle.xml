@@ -8,6 +8,8 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/ejercicio1-saucedemo" />
+            <option value="$PROJECT_DIR$/ejercicio2-demoblaze" />
           </set>
         </option>
         <option name="myGradleHome" value="" />

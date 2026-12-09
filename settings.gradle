@@ -1,1 +1,3 @@
 rootProject.name = 'reto-tecnico-sofka'
+include 'ejercicio1-saucedemo'
+include 'ejercicio2-demoblaze'
