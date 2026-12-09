@@ -1,10 +1,31 @@
 plugins {
     id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '5.3.9'
 }
 
+def serenityVersion = '5.3.9'
+def cucumberVersion = '7.34.2'
+def junitVersion    = '6.0.3'
+
 dependencies {
+    // Serenity + Screenplay + Playwright
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-playwright:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    // Cucumber
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation platform("io.cucumber:cucumber-bom:${cucumberVersion}")
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine'
+
+    // JUnit Platform (runner con @Suite)
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
+    testImplementation 'org.junit.platform:junit-platform-suite'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
     useJUnitPlatform()
+    testLogging.showStandardStreams = true
 }
