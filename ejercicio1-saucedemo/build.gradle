@@ -12,7 +12,6 @@ dependencies {
     testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
     testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
     testImplementation "net.serenity-bdd:serenity-screenplay-playwright:${serenityVersion}"
-    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
 
     // Cucumber
     testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Formato corto: hora, nivel y mensaje -->
+    <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Karate: muestra cada petición y respuesta (entradas y salidas) -->
+    <logger name="com.intuit.karate" level="DEBUG"/>
+
+    <!-- Librerías internas (HTTP, Netty, JsonPath): solo advertencias y errores -->
+    <root level="WARN">
+        <appender-ref ref="CONSOLA"/>
+    </root>
+
+</configuration>

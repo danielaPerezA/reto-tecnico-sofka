@@ -1,0 +1,6 @@
+{
+  "usuarioExistente": "This user already exist.",
+  "claveIncorrecta": "Wrong password.",
+  "usuarioInexistente": "User does not exist.",
+  "patronToken": "#regex \\s*\"?Auth_token: [A-Za-z0-9+/=]+\"?\\s*"
+}

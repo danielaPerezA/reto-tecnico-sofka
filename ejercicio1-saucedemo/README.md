@@ -2,6 +2,8 @@
 
 Prueba funcional automatizada (end-to-end) del flujo de compra de [saucedemo.com](https://www.saucedemo.com), construida con **Serenity BDD + Screenplay** y **Playwright** como motor de navegador.
 
+> Hallazgos y conclusiones: [`CONCLUSIONES.md`](CONCLUSIONES.md)
+
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Gradle](https://img.shields.io/badge/Gradle-9.8-02303A)
 ![Serenity BDD](https://img.shields.io/badge/Serenity%20BDD-5.3.9-6DB33F)
@@ -74,10 +76,11 @@ Característica: Compra de productos en la tienda Swag Labs
 | **Serenity BDD** | 5.3.9 | Framework de automatización: patrón Screenplay, ejecución y reporte vivo. |
 | **serenity-screenplay-playwright** | 5.3.9 | Integración oficial de Screenplay con Playwright (Ability `BrowseTheWebWithPlaywright`, `Target`, interacciones). |
 | **Playwright para Java** | Gestionada por Serenity | Motor del navegador. Reemplaza a Selenium WebDriver. |
-| **serenity-ensure / Hamcrest** | 5.3.9 | Aserciones legibles (`seeThat`, `containsInAnyOrder`, `containsStringIgnoringCase`). |
+| **Hamcrest** | Incluida en Serenity | Matchers de las aserciones (`containsInAnyOrder`, `containsStringIgnoringCase`), usados con `seeThat` de Screenplay. |
 | **Cucumber** | 7.34.2 | Escenarios BDD en Gherkin (en español). |
 | **JUnit Platform** | 6.0.3 | Motor de ejecución; runner basado en `@Suite`. |
 | **Datafaker** | 2.7.0 | Generación de datos de envío aleatorios. |
+| **SLF4J Simple** | 2.0.20 | Implementación de logs para las librerías internas (evita el aviso *No SLF4J providers were found*). |
 
 ### Plugins de Gradle
 
@@ -85,6 +88,13 @@ Característica: Compra de productos en la tienda Swag Labs
 |---|---|
 | `java` | Compilación y ejecución de pruebas. |
 | `net.serenity-bdd.serenity-gradle-plugin` (5.3.9) | Agrega la tarea `aggregate`, que construye el reporte HTML de Serenity. Está encadenada a `test` con `finalizedBy`, así que el reporte se genera siempre, pase o falle la prueba. Al terminar, la tarea `publicarReporte` lo copia a `reportes/serenity/`. |
+
+### Configuración adicional de la tarea `test`
+
+| Opción | Motivo |
+|---|---|
+| `jvmArgs '-XX:+EnableDynamicAgentLoading'` | Autoriza el agente de ByteBuddy que Serenity carga en tiempo de ejecución; evita la advertencia de Java 21. |
+| `testLogging.showStandardStreams = true` | Muestra en consola la salida de Cucumber durante la ejecución. |
 
 ### Tareas de Gradle disponibles
 
@@ -327,7 +337,7 @@ Serenity se usa tradicionalmente con Selenium WebDriver. En este proyecto se ree
 
 | Ventaja de Playwright | Cómo se refleja en el proyecto |
 |---|---|
-| **Auto-waiting**: espera a que el elemento sea visible, estable y accionable antes de interactuar. | No hay `WaitUntil`, `Thread.sleep` ni esperas explícitas en ninguna clase. |
+| **Auto-waiting**: espera a que el elemento sea visible, estable y accionable antes de interactuar. | No hay `Thread.sleep` ni esperas fijas. La única espera explícita es `waitFor()` en `ProductosEnCarrito`, porque la lectura de una lista completa (`allTextContents()`) no espera por sí sola. |
 | **Selectores propios**, más expresivos que CSS o XPath. | El botón "Add to cart" se localiza por el nombre del producto con `:has(...)` y `:text-is(...)`. |
 | **Multinavegador real**: Chromium, Firefox y WebKit (motor de Safari). | El navegador se cambia con la variable `ENV_NAVEGADOR`, sin tocar código. |
 | **Instalación autocontenida**: descarga sus propios navegadores. | No hace falta instalar navegadores ni drivers en la máquina. |

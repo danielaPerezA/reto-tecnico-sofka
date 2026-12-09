@@ -2,9 +2,33 @@ plugins {
     id 'java'
 }
 
+def karateVersion = '1.5.2'
+
 dependencies {
+    // Karate: DSL para pruebas de servicios REST (incluye JUnit 5 Jupiter)
+    testImplementation "io.karatelabs:karate-junit5:${karateVersion}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+
+    // Datos de prueba aleatorios
+    testImplementation 'net.datafaker:datafaker:2.7.0'
 }
 
 test {
     useJUnitPlatform()
+    // Las pruebas consumen servicios externos: siempre se ejecutan, aunque el código no haya cambiado
+    outputs.upToDateWhen { false }
+    // Permite filtrar por tags desde consola: -Dkarate.options="--tags @registro"
+    if (System.getProperty('karate.options')) {
+        systemProperty 'karate.options', System.getProperty('karate.options')
+    }
+    // Copia el reporte de Karate a reportes/karate al terminar (pasen o fallen)
+    finalizedBy 'publicarReporte'
+}
+
+// Copia el reporte de Karate a reportes/karate para versionarlo como evidencia
+tasks.register('publicarReporte', Sync) {
+    group = 'karate'
+    description = 'Copia el reporte de Karate (build/karate-reports) a reportes/karate'
+    from layout.buildDirectory.dir('karate-reports')
+    into layout.projectDirectory.dir('reportes/karate')
 }

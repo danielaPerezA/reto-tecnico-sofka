@@ -8,8 +8,8 @@ Prueba E2E del flujo de compra en [saucedemo.com](https://www.saucedemo.com) con
 
 | Dato | Valor |
 |---|---|
-| Fecha de ejecución | `9/12/26` |
-| Navegador(es) | `chromium`, `firefox` o `webkit`. |
+| Fecha de ejecución | `09-12-2026` |
+| Navegador(es) | `chromium` |
 | Escenarios ejecutados | `1` |
 | Escenarios exitosos | `1` |
 | Duración total | `15s` |
@@ -56,7 +56,7 @@ La pantalla de inicio de sesión de saucedemo muestra en texto plano los usuario
 
 | Motivo | Resultado en el proyecto |
 |---|---|
-| **Auto-waiting** | No existe ninguna espera explícita ni `Thread.sleep` en el código. |
+| **Auto-waiting** | No hay `Thread.sleep` ni esperas fijas; la única espera explícita (`waitFor()`) está en la lectura de la lista del carrito. |
 | **Selectores más expresivos** | Un solo `Target` dinámico resuelve el botón de cualquier producto. |
 | **Multinavegador** (Chromium, Firefox, WebKit) | La misma prueba corre en los tres motores cambiando solo `ENV_NAVEGADOR`. |
 | **Instalación autocontenida** | No requiere instalar navegadores ni drivers. |
@@ -112,7 +112,17 @@ Se usó como apoyo para investigar versiones compatibles, proponer alternativas 
 | saucedemo es un sitio público de terceros: una caída o un cambio en el sitio haría fallar la prueba sin que exista un defecto en la automatización. | Selectores basados en `data-test`, que son los menos propensos a cambiar. |
 | Los datos aleatorios dificultan reproducir un fallo con los mismos valores. | El reporte de Serenity registra el valor escrito en cada campo. |
 | El texto de confirmación podría cambiar en la aplicación. | La validación es tolerante a mayúsculas y al signo final, pero sigue exigiendo el contenido del mensaje. |
-| La integración Serenity–Playwright es más reciente que la de Selenium, así que hay menos documentación y ejemplos disponibles. | Uso del módulo oficial y de la versión estable más reciente con integración publicada (5.3.9). |
+| La integración Serenity–Playwright es más reciente que la de Selenium, así que hay menos documentación y ejemplos disponibles. | Uso del módulo oficial en la versión 5.3.9, la más reciente publicada tanto para la librería de Playwright como para el plugin de Gradle de Serenity. |
+
+---
+
+## 6. Conclusiones
+
+1. **El flujo de compra completo funciona y está automatizado de punta a punta**: autenticación, carrito, formulario y confirmación se ejecutaron con éxito (1/1) en Chromium en unos 15 segundos.
+2. **Serenity y Playwright se complementan**: Serenity aporta el patrón Screenplay y el reporte vivo; Playwright aporta estabilidad gracias al auto-waiting, por lo que el código no necesita esperas fijas.
+3. **Las validaciones son estrictas donde importa y tolerantes donde no**: el carrito debe contener exactamente los productos agregados, mientras que el mensaje final tolera diferencias de mayúsculas y puntuación que no afectan al negocio.
+4. **La prueba es reproducible y segura**: la configuración y las credenciales viven fuera del código, y los datos de envío se generan en cada ejecución.
+5. **La suite es fácil de extender**: productos, usuarios, navegadores y ambientes se cambian desde el feature o la configuración, y las Tasks y Questions se reutilizan en escenarios nuevos.
 
 ---
 
