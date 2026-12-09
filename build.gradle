@@ -1,5 +1,5 @@
 allprojects {
-    group = 'com.danielaperez.reto'
+    group = 'com.reto'
     version = '1.0-SNAPSHOT'
 
     repositories {
