@@ -19,6 +19,11 @@ dependencies {
     testImplementation platform("io.cucumber:cucumber-bom:${cucumberVersion}")
     testImplementation 'io.cucumber:cucumber-junit-platform-engine'
 
+    // Datos de prueba aleatorios
+    testImplementation 'net.datafaker:datafaker:2.7.0'
+
+    testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
+
     // JUnit Platform (runner con @Suite)
     testImplementation platform("org.junit:junit-bom:${junitVersion}")
     testImplementation 'org.junit.platform:junit-platform-suite'
@@ -27,5 +32,28 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    jvmArgs '-XX:+EnableDynamicAgentLoading'
     testLogging.showStandardStreams = true
+    finalizedBy 'aggregate'
+}
+
+// Copia el reporte de Serenity a reportes/serenity para versionarlo como evidencia
+tasks.register('publicarReporte', Sync) {
+    group = 'serenity'
+    description = 'Copia el reporte de Serenity (target/site/serenity) a reportes/serenity'
+    from layout.projectDirectory.dir('target/site/serenity')
+    into layout.projectDirectory.dir('reportes/serenity')
+}
+
+tasks.named('aggregate') {
+    finalizedBy 'publicarReporte'
+}
+
+// Playwright Codegen: abre un navegador y el Inspector para grabar acciones y obtener selectores
+tasks.register('codegen', JavaExec) {
+    group = 'playwright'
+    description = 'Abre Playwright Codegen sobre saucedemo para obtener selectores'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.microsoft.playwright.CLI'
+    args 'codegen', 'https://www.saucedemo.com'
 }

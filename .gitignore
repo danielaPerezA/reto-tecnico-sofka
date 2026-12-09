@@ -45,3 +45,5 @@ bin/
 target/
 history/
 build/
+### Variables de entorno locales ###
+env.properties
